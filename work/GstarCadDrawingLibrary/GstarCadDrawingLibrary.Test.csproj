@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 录制功能测试专用构建：程序集名不同，可在已加载正式插件的 CAD 会话中
+       NETLOAD 并存加载，用于即时验证 DLRECORD/DLREPLAY。 -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>GstarCadDrawingLibraryTest10</AssemblyName>
+    <RootNamespace>GstarCadDrawingLibrary</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>5</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <OutputPath>bin\test10\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <DefineConstants>TEST_CMDS;TEST_CMDS10</DefineConstants>
+    <GstarCad2027InstallDir Condition=" '$(GstarCad2027InstallDir)' == '' ">D:\工作软件\浩辰CAD\浩辰CAD 2027</GstarCad2027InstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="GcCoreMgd">
+      <HintPath>$(GstarCad2027InstallDir)\GcCoreMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GcDbMgd">
+      <HintPath>$(GstarCad2027InstallDir)\GcDbMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GcMgd">
+      <HintPath>$(GstarCad2027InstallDir)\GcMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="SheetNumberCommands.cs" />
+    <Compile Include="ExcelWorkbookReader.cs" />
+    <Compile Include="Properties\AssemblyInfoTest.cs" />
+  </ItemGroup>
+
+</Project>

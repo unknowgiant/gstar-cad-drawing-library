@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- 浩辰 CAD 2027 (R27) 专用构建工程。
+       浩辰 2027 托管运行时为 .NET 8 (net8.0 + WindowsDesktop 8.0)，
+       2024 旧版 .NET Framework 4.8 程序集无法在其中加载，故用本工程
+       以 net8.0-windows 重新编译同一份源码。2024 版仍用老式
+       GstarCadDrawingLibrary.csproj（net48）构建。
+       构建命令：build.ps1（自动调用本工程）。 -->
+
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- 源码为显式列举，避免把 release-source-* 历史快照编入 -->
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <!-- 使用 Properties\AssemblyInfo.cs（含 ExtensionApplication/CommandClass 特性），关闭自动生成避免重复 -->
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AssemblyName>GstarCadDrawingLibrary</AssemblyName>
+    <RootNamespace>GstarCadDrawingLibrary</RootNamespace>
+    <PlatformTarget>x64</PlatformTarget>
+    <LangVersion>5</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <OutputPath>bin\net8\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <!-- CA1416：宿主固定运行在 Windows，屏蔽平台提示警告 -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <GstarCad2027InstallDir Condition=" '$(GstarCad2027InstallDir)' == '' ">D:\工作软件\浩辰CAD\浩辰CAD 2027</GstarCad2027InstallDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 浩辰 CAD 2027 托管接口（宿主自带，不随插件复制） -->
+    <Reference Include="GcCoreMgd">
+      <HintPath>$(GstarCad2027InstallDir)\GcCoreMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GcDbMgd">
+      <HintPath>$(GstarCad2027InstallDir)\GcDbMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="GcMgd">
+      <HintPath>$(GstarCad2027InstallDir)\GcMgd.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <!-- GBK 等代码页支持：.NET 8 默认移除，读取 Excel 另存的 CSV 台账需要。
+         复制到插件目录，保证宿主运行时缺少该程序集时也能加载。 -->
+    <Reference Include="System.Text.Encoding.CodePages">
+      <HintPath>$(ProgramFiles)\dotnet\shared\Microsoft.NETCore.App\8.0.6\System.Text.Encoding.CodePages.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="BatchFileListDialog.cs" />
+    <Compile Include="BatchExplodeCommands.cs" />
+    <Compile Include="BatchPlotCommands.cs" />
+    <Compile Include="BatchPlotDialog.cs" />
+    <Compile Include="BlockEditingCommands.cs" />
+    <Compile Include="CadToolsControl.cs" />
+    <Compile Include="CadUtilityCommands.cs" />
+    <Compile Include="CoordinateCommands.cs" />
+    <Compile Include="DimensionCommands.cs" />
+    <Compile Include="ExcelClipboardParser.cs" />
+    <Compile Include="ExcelImportCommands.cs" />
+    <Compile Include="ExcelWorkbookReader.cs" />
+    <Compile Include="ExcelWorksheetSelectionDialog.cs" />
+    <Compile Include="FileBatchCommands.cs" />
+    <Compile Include="FileBatchDialog.cs" />
+    <Compile Include="FileCleanCommands.cs" />
+    <Compile Include="LayerEnhancedCommands.cs" />
+    <Compile Include="MergeDrawingCommands.cs" />
+    <Compile Include="OperationRecorderCommands.cs" />
+    <Compile Include="OperationRecorderEngine.cs" />
+    <Compile Include="OleTableCommands.cs" />
+    <Compile Include="PluginEntry.cs" />
+    <Compile Include="PolygonCommands.cs" />
+    <Compile Include="PromptDialog.cs" />
+    <Compile Include="SheetNumberCommands.cs" />
+    <Compile Include="SymbolCommands.cs" />
+    <Compile Include="TableReplaceCommands.cs" />
+    <Compile Include="TextAlignmentCommands.cs" />
+    <Compile Include="TextAndStatisticsCommands.cs" />
+    <Compile Include="TextReplaceCommands.cs" />
+    <Compile Include="ToolPaletteCommands.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+
+  <Target Name="ValidateGstarCadReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(GstarCad2027InstallDir)\GcCoreMgd.dll')" Text="找不到浩辰 CAD 2027 托管接口。请通过 /p:GstarCad2027InstallDir=安装目录 指定浩辰 CAD 2027 路径。" />
+  </Target>
+
+</Project>
