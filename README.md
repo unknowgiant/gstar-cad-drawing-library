@@ -13,7 +13,8 @@
 
 本仓库同时提供“文档批处理工作台”3.0.3 的公开下载与使用说明。安装包因体积较大，放在 GitHub Releases 和软件官网，不直接提交到源码目录。
 
-- [Windows 安装包（官网）](https://download.unknowgiant.cn/document-workbench-3.0.3-windows.exe)
+- [Windows 安装包（GitHub Release）](https://github.com/unknowgiant/gstar-cad-drawing-library/releases/download/document-workbench-v3.0.3/document-workbench-3.0.3-windows.exe)
+- [Windows 安装包（官网备用）](https://download.unknowgiant.cn/document-workbench-3.0.3-windows.exe)
 - [PDF 使用说明](使用说明/文档批处理工作台-v3.0.3-使用说明.pdf)
 - [Word 使用说明](使用说明/文档批处理工作台-v3.0.3-使用说明.docx)
 - [SHA-256 校验文件](使用说明/文档批处理工作台-v3.0.3-SHA256SUMS.txt)
